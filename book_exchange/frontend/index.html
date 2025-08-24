@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 BookSwap - Buy, Sell & Exchange Books</title>
+    <link rel="stylesheet" href="simple_clean.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1><i class="fas fa-book-open"></i> BoiBondhu</h1>
+            <div class="nav-links">
+                <button id="homeBtn" class="nav-btn active"><i class="fas fa-home"></i> Home</button>
+                <button id="sellBtn" class="nav-btn hidden"><i class="fas fa-plus-circle"></i> Sell Book</button>
+                <button id="myBooksBtn" class="nav-btn hidden"><i class="fas fa-user-circle"></i> My Books</button>
+                <button id="wishlistBtn" class="nav-btn hidden"><i class="fas fa-heart"></i> Wishlist</button>
+                <button id="exchangeRequestsBtn" class="nav-btn hidden"><i class="fas fa-exchange-alt"></i> Exchange Requests</button>
+                <button id="ordersBtn" class="nav-btn hidden"><i class="fas fa-receipt"></i> Orders</button>
+                <button id="profileBtn" class="nav-btn hidden"><i class="fas fa-user"></i> Profile</button>
+                <button id="loginBtn" class="nav-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button id="logoutBtn" class="nav-btn hidden"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h2 class="hero-title"><i class="fas fa-magic sparkle"></i> Discover Amazing Books</h2>
+                    <p class="hero-subtitle">Buy, sell, and exchange books with fellow book lovers in our vibrant community</p>
+                    <div class="floating-elements">
+                        <div class="float-book">📚</div>
+                        <div class="float-star">⭐</div>
+                        <div class="float-heart">💖</div>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item pulse-animation">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Books Available</div>
+                    </div>
+                    <div class="stat-item pulse-animation">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Happy Users</div>
+                    </div>
+                    <div class="stat-item pulse-animation">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Exchanges Made</div>
+                    </div>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar enhanced-search">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search books by title or author...">
+                        <button id="searchBtn" class="search-btn"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="search-suggestions">
+                        <span class="suggestion-tag">Fiction</span>
+                        <span class="suggestion-tag">Science</span>
+                        <span class="suggestion-tag">History</span>
+                        <span class="suggestion-tag">Romance</span>
+                    </div>
+                </div>
+            </div>
+            <div class="section-header">
+                <h3><i class="fas fa-fire"></i> Featured Books</h3>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="sale">For Sale</button>
+                    <button class="filter-tab" data-filter="exchange">For Exchange</button>
+                </div>
+            </div>
+            <div id="booksGrid" class="books-grid enhanced-grid"></div>
+            
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <div class="logo-icon">📚</div>
+                        <h3>BoiBondhu</h3>
+                        <p>Your complete book marketplace - Buy, Sell & Exchange books with ease</p>
+                        <div class="app-features">
+                            <span class="feature">💰 Buy Books</span>
+                            <span class="feature">🏪 Sell Books</span>
+                            <span class="feature">🔄 Exchange Books</span>
+                            <span class="feature">⭐ Review Books</span>
+                        </div>
+                    </div>
+                    <div class="footer-info">
+                        <div class="footer-section">
+                            <h4><i class="fas fa-info-circle"></i> About BoiBondhu</h4>
+                            <p>Bangladesh's premier book marketplace connecting readers nationwide. Discover, buy, sell, and exchange books in a trusted community.</p>
+                            <p><strong>📍 Serving all over Bangladesh</strong></p>
+                        </div>
+                        <div class="footer-section">
+                            <h4><i class="fas fa-phone"></i> Support</h4>
+                            <p>Helpline: <a href="tel:01815505489">01815505489</a></p>
+                            <p>📧 Email: support@boibondhu.com</p>
+                            <p>🕒 Available 24/7</p>
+                        </div>
+                        <div class="footer-section">
+                            <h4><i class="fas fa-code"></i> Developed By</h4>
+                            <div class="developers">
+                                <span>Tafhimul Azwad</span>
+                                <span>Tahsin Mahtab</span>
+                                <span>Faqrul Karim Shajin</span>
+                                <span>Arian Sadman Ayon</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 BoiBondhu - Bangladesh's Book Marketplace. All rights reserved. Made with ❤️ for book lovers.</p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Orders Page -->
+        <div id="ordersPage" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-receipt"></i> My Orders</h2>
+                <p>Track your purchases, sales, and exchanges</p>
+            </div>
+            <div class="orders-tabs">
+                <button class="tab-btn active" onclick="showOrdersTab('purchases')">My Purchases (0)</button>
+                <button class="tab-btn" onclick="showOrdersTab('sales')">My Sales (0)</button>
+                <button class="tab-btn" onclick="showOrdersTab('exchanges')">My Exchanges (0)</button>
+            </div>
+            <div id="purchasesOrders" class="orders-content active"></div>
+            <div id="salesOrders" class="orders-content"></div>
+            <div id="exchangesOrders" class="orders-content"></div>
+        </div>
+
+        <!-- Login/Register Page -->
+        <div id="authPage" class="page">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button id="loginTab" class="tab-btn active">Login</button>
+                    <button id="registerTab" class="tab-btn">Register</button>
+                </div>
+                
+                <form id="loginForm" class="auth-form">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                
+                <form id="registerForm" class="auth-form hidden" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label><i class="fas fa-camera"></i> Profile Picture (Optional)</label>
+                        <div class="file-upload">
+                            <input type="file" name="profilePicture" accept="image/*" id="registerProfilePicture">
+                            <div class="file-upload-area">
+                                <i class="fas fa-user-circle"></i>
+                                <p>Upload your photo</p>
+                                <span>PNG, JPG up to 5MB</span>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sell Book Page -->
+        <div id="sellPage" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-plus-circle"></i> List Your Book</h2>
+                <p>Share your books with the community</p>
+            </div>
+            <div class="form-container">
+                <form id="sellForm" class="sell-form enhanced-form">
+                    <div class="form-step active" data-step="1">
+                        <h3><i class="fas fa-tag"></i> Listing Type</h3>
+                        <div class="listing-type-cards">
+                            <label class="listing-card sale-card">
+                                <input type="radio" name="listingType" value="sale" checked>
+                                <div class="card-content">
+                                    <div class="card-icon">💰</div>
+                                    <div class="card-title">For Sale</div>
+                                    <div class="card-desc">Sell your book for money</div>
+                                </div>
+                            </label>
+                            <label class="listing-card exchange-card">
+                                <input type="radio" name="listingType" value="exchange">
+                                <div class="card-content">
+                                    <div class="card-icon">🔄</div>
+                                    <div class="card-title">For Exchange</div>
+                                    <div class="card-desc">Trade with other books</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-book"></i> Book Title</label>
+                        <input type="text" name="title" placeholder="Enter book title" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-edit"></i> Author</label>
+                        <input type="text" name="author" placeholder="Enter author name" required>
+                    </div>
+                    <div class="form-group price-group">
+                        <label><i class="fas fa-coins"></i> Price</label>
+                        <div class="price-input">
+                            <span class="currency">৳</span>
+                            <input type="number" name="price" placeholder="0" step="1" id="priceField" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Condition</label>
+                        <select name="condition" required>
+                            <option value="">Select condition</option>
+                            <option value="new">🆕 New</option>
+                            <option value="like_new">✨ Like New</option>
+                            <option value="good">👍 Good</option>
+                            <option value="fair">👌 Fair</option>
+                            <option value="poor">📖 Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Description</label>
+                        <textarea name="description" placeholder="Tell us about your book..."></textarea>
+                    </div>
+                    <div class="form-group file-group">
+                        <label><i class="fas fa-camera"></i> Book Image</label>
+                        <div class="file-upload">
+                            <input type="file" name="image" accept="image/*" id="imageInput">
+                            <div class="file-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag image here</p>
+                                <span>PNG, JPG up to 5MB</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-rocket"></i> List Book</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- My Books Page -->
+        <div id="myBooksPage" class="page">
+            <h2>My Listed Books</h2>
+            <div id="myBooksGrid" class="books-grid"></div>
+        </div>
+
+        <!-- Wishlist Page -->
+        <div id="wishlistPage" class="page">
+            <h2><i class="fas fa-heart"></i> My Wishlist</h2>
+            <div id="wishlistGrid" class="books-grid"></div>
+        </div>
+
+        <!-- Exchange Requests Page -->
+        <div id="exchangeRequestsPage" class="page">
+            <h2>Exchange Requests</h2>
+            <div class="exchange-tabs">
+                <button class="tab-btn active" onclick="showExchangeTab('received')">Received (0)</button>
+                <button class="tab-btn" onclick="showExchangeTab('sent')">Sent (0)</button>
+            </div>
+            <div id="receivedRequests" class="exchange-content active"></div>
+            <div id="sentRequests" class="exchange-content"></div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-main">
+                        <div class="profile-picture-container">
+                            <img id="profilePictureDisplay" src="" alt="Profile Picture" class="profile-img">
+                            <div id="defaultProfileDisplay" class="default-profile-img"><i class="fas fa-user"></i></div>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name" id="profileUsername">-</h2>
+                            <p class="profile-email" id="profileEmail">-</p>
+                            <div class="profile-meta">
+                                <span class="meta-item"><i class="fas fa-calendar"></i> Joined <span id="profileJoinDate">-</span></span>
+                                <span class="meta-item"><i class="fas fa-shield-alt"></i> Verified Member</span>
+                            </div>
+                            <button id="editProfileBtn" class="edit-profile-btn"><i class="fas fa-edit"></i> Edit Profile</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-stats enhanced-stats">
+                    <div class="stat-card books-stat">
+                        <div class="stat-icon"><i class="fas fa-book"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalBooks">0</div>
+                            <div class="stat-label">Books Listed</div>
+                        </div>
+                    </div>
+                    <div class="stat-card wishlist-stat">
+                        <div class="stat-icon"><i class="fas fa-heart"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalWishlist">0</div>
+                            <div class="stat-label">Wishlist Items</div>
+                        </div>
+                    </div>
+                    <div class="stat-card exchange-stat">
+                        <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalExchanges">0</div>
+                            <div class="stat-label">Exchanges</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-achievements">
+                    <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                    <div class="achievement-grid">
+                        <div class="achievement-badge">
+                            <i class="fas fa-star"></i>
+                            <span>First Book Listed</span>
+                        </div>
+                        <div class="achievement-badge">
+                            <i class="fas fa-handshake"></i>
+                            <span>First Exchange</span>
+                        </div>
+                        <div class="achievement-badge locked">
+                            <i class="fas fa-crown"></i>
+                            <span>Book Master</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Details Modal -->
+        <div id="bookModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="bookDetails"></div>
+            </div>
+        </div>
+
+
+
+        <!-- Payment Modal -->
+        <div id="paymentModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closePaymentModal()">&times;</span>
+                <div class="payment-container">
+                    <h3><i class="fas fa-credit-card"></i> Complete Purchase</h3>
+                    <div id="paymentBookInfo"></div>
+                    <form id="paymentForm">
+                        <h4>Payment Method</h4>
+                        <div class="payment-methods">
+                            <label><input type="radio" name="payment" value="card" checked> <i class="fas fa-credit-card"></i> Credit Card</label>
+                            <label><input type="radio" name="payment" value="paypal"> <i class="fab fa-paypal"></i> PayPal</label>
+                            <label><input type="radio" name="payment" value="crypto"> <i class="fab fa-bitcoin"></i> Crypto</label>
+                        </div>
+                        <div class="card-details">
+                            <input type="text" placeholder="Card Number" required>
+                            <div class="card-row">
+                                <input type="text" placeholder="MM/YY" required>
+                                <input type="text" placeholder="CVV" required>
+                            </div>
+                            <input type="text" placeholder="Cardholder Name" required>
+                        </div>
+                        <button type="submit" class="pay-btn"><i class="fas fa-lock"></i> Pay Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exchange Modal -->
+        <div id="exchangeModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeExchangeModal()">&times;</span>
+                <div class="exchange-container">
+                    <h3><i class="fas fa-exchange-alt"></i> Book Exchange</h3>
+                    <div id="exchangeBookInfo"></div>
+                    <h4>Select Your Book to Exchange</h4>
+                    <div id="myBooksForExchange"></div>
+                    <button id="proposeExchangeBtn" class="exchange-btn"><i class="fas fa-handshake"></i> Propose Exchange</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Modal -->
+        <div id="reviewModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeReviewModal()">&times;</span>
+                <div class="review-container">
+                    <h3><i class="fas fa-star"></i> Book Reviews</h3>
+                    <div id="reviewBookInfo"></div>
+                    <div class="add-review">
+                        <h4>Add Your Review</h4>
+                        <div class="star-rating">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <textarea id="reviewText" placeholder="Write your review..."></textarea>
+                        <button id="submitReviewBtn"><i class="fas fa-paper-plane"></i> Submit Review</button>
+                    </div>
+                    <div id="reviewsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Modal -->
+        <div id="editProfileModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeEditProfileModal()">&times;</span>
+                <div class="edit-profile-container">
+                    <h3><i class="fas fa-user-edit"></i> Edit Profile</h3>
+                    <form id="editProfileForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label>Profile Picture:</label>
+                            <input type="file" id="profilePictureInput" name="profilePicture" accept="image/*">
+                        </div>
+                        <input type="text" id="editUsername" placeholder="Username" required>
+                        <input type="email" id="editEmail" placeholder="Email" required>
+                        <input type="password" id="editPassword" placeholder="New Password (leave blank to keep current)">
+                        <button type="submit"><i class="fas fa-save"></i> Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

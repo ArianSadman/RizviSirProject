@@ -1,0 +1,49 @@
+/* Profile Page Fixes */
+.profile-banner {
+    height: 120px !important;
+}
+
+.profile-main {
+    padding: 1.5rem !important;
+    gap: 1.5rem !important;
+    margin-top: -30px !important;
+}
+
+.profile-img,
+.default-profile-img {
+    width: 70px !important;
+    height: 70px !important;
+    border: 3px solid #feca57 !important;
+}
+
+.default-profile-img {
+    font-size: 1.8rem !important;
+}
+
+.profile-name {
+    font-size: 1.5rem !important;
+}
+
+.profile-email {
+    font-size: 0.9rem !important;
+}
+
+.meta-item {
+    font-size: 0.8rem !important;
+    padding: 0.3rem 0.6rem !important;
+}
+
+.stat-icon {
+    font-size: 2rem !important;
+}
+
+.enhanced-stats .stat-card {
+    padding: 1rem !important;
+}
+
+.profile-status {
+    width: 12px !important;
+    height: 12px !important;
+    bottom: 3px !important;
+    right: 3px !important;
+}
